@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+	<meta name="author1" content="Audi Keefe A. Anuta">
+    <meta name="author2" content="Julea Percy Q. Prieto">
+    <meta name="author3" content="Fate Angel B. Caliso">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linis Kalikasan</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: #a5e39a;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: url('logo.png') center/cover;
+        }
+  
+        .business-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2E5C1E;
+            letter-spacing: 1px;
+        }
+        nav {
+            display: flex;
+            gap: 10px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #2E5C1E;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        nav a:hover {
+            background: #2E5C1E;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #a5e39a;
+            padding: 30px;
+            color: #2E5C1E;
+            text-align: center;
+            margin-top: 0;
+            font-weight: 500;
+        }
+
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .home-bg {
+            background: linear-gradient(135deg, rgba(165, 227, 154, 0.9) 0%, rgba(123, 201, 111, 0.9) 100%);
+            background-size: cover;
+            background-position: center;
+            height: calc(100vh - 100px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            text-align: center;
+            padding: 40px;
+        }
+        .home-title {
+            font-size: 72px;
+            font-weight: bold;
+            color: #FDD835;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .home-subtitle {
+            font-size: 24px;
+            color:  #FDD835;
+            margin-bottom: 50px;
+            max-width: 600px;
+        }
+        .get-started {
+            background: #FDD835;
+            color: white;
+            padding: 18px 50px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .get-started:hover {
+            transform: translateY(-5px);
+        }
+
+        .container {
+            min-height: calc(100vh - 100px);
+            padding: 80px 50px;
+            background: linear-gradient(to bottom, rgba(245, 245, 245, 0.95) 0%, rgba(232, 245, 233, 0.95) 100%);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .header-yellow {
+            background: #FDD835;
+            color: #2E5C1E;
+            padding: 15px 50px;
+            font-size: 48px;
+            font-weight: bold;
+            display: inline-block;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(253, 216, 53, 0.3);
+            margin-bottom: 15px;
+        }
+        .header-white {
+            background: white;
+            color: #2E5C1E;
+            padding: 12px 40px;
+            font-size: 36px;
+            font-weight: bold;
+            display: inline-block;
+            border-radius: 10px;
+            border: 3px solid #2E5C1E;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .note-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .note-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            position: relative;
+            transition: all 0.3s ease;
+            border-top: 5px solid #a5e39a;
+        }
+        .note-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+        .note-card::before {
+            content: '⚬ ⚬ ⚬';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #ddd;
+            font-size: 20px;
+            letter-spacing: 5px;
+        }
+        .note-card h3 {
+            color: #2E5C1E;
+            font-size: 28px;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        .note-card .info {
+            margin-top: 15px;
+            color: #555;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .green-note {
+            background: #2E5C1E;
+            color: white;
+            border-top: 5px solid #FDD835;
+        }
+        .green-note h3 { color: #FDD835; }
+        .green-note .info { color: #e8f5e9; }
+        .green-note:hover {
+            background: #3a7428;
+        }
+
+        .waste-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .waste-title {
+            background: #FDD835;
+            color: #2E5C1E;
+            padding: 15px 50px;
+            font-size: 48px;
+            font-weight: bold;
+            display: inline-block;
+            border-radius: 10px 0 0 10px;
+            box-shadow: 0 5px 15px rgba(253, 216, 53, 0.3);
+        }
+        .waste-subtitle {
+            background: #2E5C1E;
+            color: white;
+            padding: 15px 50px;
+            font-size: 48px;
+            font-weight: bold;
+            display: inline-block;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 5px 15px rgba(46, 92, 30, 0.3);
+        }
+
+        .waste-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .waste-box {
+            background: white;
+            padding: 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .waste-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+        .waste-box h3 {
+            font-size: 28px;
+            font-weight: bold;
+            padding: 30px;
+            margin: 0;
+            text-align: center;
+        }
+        .bio-box h3 {
+            background: #2E5C1E;
+            color: white;
+        }
+        .rec-box h3 {
+            background: #FDD835;
+            color: #2E5C1E;
+        }
+        .waste-box .info {
+            color: #555;
+            background: white;
+            padding: 30px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .action-header {
+            background: #2E5C1E;
+            color: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 60px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            
+        }
+        .action-header h2 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .action-subtitle {
+            background: #FDD835;
+            color: #2E5C1E;
+            padding: 15px 30px;
+            font-size: 16px;
+            display: inline-block;
+            margin-top: 20px;
+            border-radius: 10px;
+            max-width: 800px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .action-box {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 15px;
+            text-align: center;
+            border-top: 5px solid #2E5C1E;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .action-box:hover {
+            transform: translateY(-5px);
+            border-top-color: #FDD835;
+        }
+        .action-box h3 {
+            color: #2E5C1E;
+            font-size: 18px;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            .business-name { font-size: 20px; }
+            nav { flex-wrap: wrap; }
+            nav a { font-size: 14px; padding: 8px 15px; }
+            .home-title { font-size: 48px; }
+            .home-subtitle { font-size: 18px; }
+            .header-yellow, .waste-title, .waste-subtitle { font-size: 32px; padding: 12px 30px; }
+            .header-white { font-size: 24px; }
+            .container { padding: 40px 20px; }
+            .note-grid, .waste-grid, .action-grid { grid-template-columns: 1fr; gap: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-section">
+            <div class="logo-img"></div>
+            <div class="business-name">Linis Kalikasan</div>
+        </div>
+        <nav>
+            <a onclick="showPage('home')">Home</a>
+            <a onclick="showPage('problem')">Problem</a>
+            <a onclick="showPage('solution')">Solution</a>
+            <a onclick="showPage('guide')">Guide</a>
+            <a onclick="showPage('action')">Action</a>
+        </nav>
+    </header>
+
+    <div id="home" class="page active">
+        <div class="home-bg" style="background-image: url('background.jpg');">
+            <div class="home-title">Linis Kalikasan</div>
+            <div class="home-subtitle">Building cleaner communities through proper waste management and environmental awareness</div>
+            <button class="get-started" onclick="showPage('problem')">GET STARTED</button>
+        </div>
+    </div>
+
+    <div id="problem" class="page">
+        <div class="container" style="background-image: url('problem-background.jpg');">
+            <div class="section-header">
+                <div class="header-yellow">THE GARBAGE</div><br>
+                <div class="header-white">PROBLEM</div>
+            </div>
+            <div class="note-grid">
+                <div class="note-card">
+                    <h3>Irregular<br>Collection</h3>
+                    <div class="info">Many communities face inconsistent garbage collection schedules, leading to waste accumulation and health hazards.</div>
+                </div>
+                <div class="note-card">
+                    <h3>Poor<br>Segregation</h3>
+                    <div class="info">Improper waste segregation means recyclable materials end up in landfills, missing opportunities for resource recovery.</div>
+                </div>
+                <div class="note-card">
+                    <h3>Illegal<br>Dumping</h3>
+                    <div class="info">Irresponsible waste disposal in waterways and public spaces pollutes the environment and clogs drainage systems.</div>
+                </div>
+                <div class="note-card">
+                    <h3>Lack of<br>Awareness</h3>
+                    <div class="info">Many community members lack knowledge about proper waste management practices and their environmental impact.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="solution" class="page">
+        <div class="container" style="background-image: url('solution-background.jpg');">
+            <div class="section-header">
+                <div class="header-yellow">THE GARBAGE</div><br>
+                <div class="header-white">SOLUTION</div>
+            </div>
+            <div class="note-grid">
+                <div class="note-card green-note">
+                    <h3>Collection<br>Schedules</h3>
+                    <div class="info">Establish clear, consistent garbage collection schedules. Post them in visible locations and remind residents regularly.</div>
+                </div>
+                <div class="note-card green-note">
+                    <h3>Implement<br>3 R's</h3>
+                    <div class="info">Practice Reduce, Reuse, and Recycle. Start composting organic waste to reduce landfill burden by up to 30%.</div>
+                </div>
+                <div class="note-card green-note">
+                    <h3>Clean-Up<br>Drives</h3>
+                    <div class="info">Organize monthly community clean-ups. Partner with schools and organizations to maximize participation.</div>
+                </div>
+                <div class="note-card green-note">
+                    <h3>Proper<br>Segregation</h3>
+                    <div class="info">Separate waste at home into biodegradable, recyclable, residual, and special waste using labeled bins.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="guide" class="page">
+        <div class="container" style="background-image: url('guide-background.jpg');">
+            <div class="waste-header">
+                <div class="waste-title">WASTE</div><div class="waste-subtitle">SEGREGATE GUIDE</div>
+            </div>
+            <div class="waste-grid">
+                <div class="waste-box bio-box">
+                    <h3>BIODEGRADABLE</h3>
+                    <div class="info">Food scraps, fruit peels, leaves, grass, plain paper. These can be composted into nutrient-rich soil.</div>
+                </div>
+                <div class="waste-box rec-box">
+                    <h3>RECYCLABLE</h3>
+                    <div class="info">Plastic bottles, metal cans, glass, paper, cardboard, old clothing. Can be processed into new products.</div>
+                </div>
+                <div class="waste-box rec-box">
+                    <h3>RESIDUAL</h3>
+                    <div class="info">Dirty plastic, candy wrappers, diapers, sachets, styrofoam. Cannot be recycled or composted.</div>
+                </div>
+                <div class="waste-box bio-box">
+                    <h3>SPECIAL WASTE</h3>
+                    <div class="info">Batteries, medicines, spray cans, electronic waste. Requires special handling due to hazardous materials.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="action" class="page">
+        <div class="container" style="background-image: url('action-background.jpg');">
+            <div class="action-header">
+                <h2>MAKE A MOVE</h2>
+                <div class="action-subtitle">CHOOSE TO BE PART OF THE SOLUTION. USE THESE PRACTICAL WAYS TO SUPPORT CLEANER COMMUNITIES AND A HEALTHIER ENVIRONMENT.</div>
+            </div>
+            <div class="action-grid">
+                <div class="action-box"><h3>Join Community Clean-Up Drives</h3></div>
+                <div class="action-box"><h3>Practice Waste Segregation at Home</h3></div>
+                <div class="action-box"><h3>Report Illegal Dumping Sites</h3></div>
+                <div class="action-box"><h3>Reduce Single-Use Plastics</h3></div>
+                <div class="action-box"><h3>Start Composting Organic Waste</h3></div>
+                <div class="action-box"><h3>Educate Family and Friends</h3></div>
+                <div class="action-box"><h3>Support Recycling Programs</h3></div>
+                <div class="action-box"><h3>Adopt-a-Street Program</h3></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>📧 aanuta2029@crc.pshs.edu.ph / jprieto2029@crc.pshs.edu.ph / fcaliso2029@crc.pshs.edu.ph | 📞 0949 170 9110</p>
+    </footer>
+
+	<!-- Googled Function -->
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
